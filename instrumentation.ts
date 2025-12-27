@@ -1,16 +1,16 @@
 import { registerOTel } from "@vercel/otel";
-// import * as Sentry from "@sentry/nextjs";
+import * as Sentry from "@sentry/nextjs";
 
 export async function register() {
-  registerOTel({ serviceName: "Pillars" });
+  registerOTel({ serviceName: "Patterns" });
 
-  // if (process.env.NEXT_RUNTIME === "nodejs") {
-  //   await import("./sentry.server.config");
-  // }
-  // if (process.env.NEXT_RUNTIME === "edge") {
-  //   await import("./sentry.edge.config");
-  // }
+  if (process.env.NEXT_RUNTIME === "nodejs") {
+    await import("./sentry.server.config");
+  }
+  if (process.env.NEXT_RUNTIME === "edge") {
+    await import("./sentry.edge.config");
+  }
 }
 
 // Capture errors from Server Components, middleware, and proxies
-// export const onRequestError = Sentry.captureRequestError;
+export const onRequestError = Sentry.captureRequestError;
